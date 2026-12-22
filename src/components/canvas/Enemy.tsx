@@ -6,9 +6,10 @@ import { resolveCollision } from '@/lib/physics'
 interface EnemyProps {
     position: Vector3
     targetPosition: React.MutableRefObject<Vector3>
+    mapLayout: number[][]
 }
 
-export const Enemy = forwardRef<Mesh, EnemyProps>(({ position, targetPosition }, ref) => {
+export const Enemy = forwardRef<Mesh, EnemyProps>(({ position, targetPosition, mapLayout }, ref) => {
     const localRef = useRef<Mesh>(null)
     useImperativeHandle(ref, () => localRef.current!)
 
@@ -33,7 +34,7 @@ export const Enemy = forwardRef<Mesh, EnemyProps>(({ position, targetPosition },
         pos.add(velocity.current)
 
         // Collision with walls
-        resolveCollision(pos, 0.9)
+        resolveCollision(pos, 0.9, mapLayout)
 
         // Rotate
         localRef.current.rotation.x += 0.05
