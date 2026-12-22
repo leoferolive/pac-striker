@@ -269,6 +269,7 @@ export function GameManager() {
                     rotation={b.rotation}
                     color={b.color}
                     onHit={() => removeBullet(b.id)}
+                    mapLayout={mapLayout}
                 />
             ))}
 
@@ -278,6 +279,7 @@ export function GameManager() {
                     ref={(el) => { if (el) enemyRefs.current[e.id] = el }}
                     position={e.position}
                     targetPosition={playerPos}
+                    mapLayout={mapLayout}
                 />
             ))}
 
@@ -289,6 +291,7 @@ export function GameManager() {
                     rotation={b.rotation}
                     color={b.color}
                     onHit={() => removeEnemyBullet(b.id)}
+                    mapLayout={mapLayout}
                 />
             ))}
         </>

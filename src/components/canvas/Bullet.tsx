@@ -8,9 +8,10 @@ interface BulletProps {
     rotation: Euler
     color: number | string
     onHit: () => void
+    mapLayout: number[][]
 }
 
-export const Bullet = forwardRef<Group, BulletProps>(({ position, rotation, color, onHit }, ref) => {
+export const Bullet = forwardRef<Group, BulletProps>(({ position, rotation, color, onHit, mapLayout }, ref) => {
     const localRef = useRef<Group>(null)
     useImperativeHandle(ref, () => localRef.current!)
 
@@ -21,7 +22,7 @@ export const Bullet = forwardRef<Group, BulletProps>(({ position, rotation, colo
         if (!localRef.current) return
         localRef.current.position.add(velocity.current)
 
-        if (isSolid(localRef.current.position.x, localRef.current.position.z)) {
+        if (isSolid(localRef.current.position.x, localRef.current.position.z, mapLayout)) {
             onHit()
         }
 
