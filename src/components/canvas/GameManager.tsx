@@ -114,6 +114,11 @@ export function GameManager() {
         // Only run game logic when playing
         if (gameState !== 'playing') return
 
+        // Descarta refs de inimigos que ja nao existem no estado (o updater de setEnemies pode ser adiado)
+        for (const id of Object.keys(enemyRefs.current)) {
+            if (!enemies.some(e => e.id === id)) delete enemyRefs.current[id]
+        }
+
         // Spawn Enemies
         spawnTimer.current += delta
         if (spawnTimer.current > 2.0 && enemies.length < wave * 5 && mapLayout.length > 0) {
